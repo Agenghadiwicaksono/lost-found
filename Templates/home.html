@@ -1,0 +1,102 @@
+
+{% extends "layout.html" %}
+{% block kontenku %}
+
+<h2 class="display-6">Selamat datang di Lost&Found!</h2>
+<hr>
+
+<!-- Header -->
+<header>
+    <img
+        src="{{ url_for('static', filename='images/header.jpg') }}"
+        width="100%"
+        alt="Header Lost and Found"
+    >
+</header>
+
+<!-- Daftar Barang -->
+<div class="mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Barang Terbaru</h3>
+
+        <a href="{{ url_for('data_barang') }}" class="btn btn-outline-primary btn-sm">
+            Lihat Semua
+        </a>
+    </div>
+
+    <div class="row">
+
+        {% for item in barang %}
+
+        <div class="col-md-4 col-lg-3 mb-4">
+            <div class="card h-100 shadow-sm">
+
+                <!-- Gambar Barang -->
+                {% if item.7 %}
+                <img
+                    src="{{ url_for('static', filename='images/' + item.7) }}"
+                    class="card-img-top"
+                    alt="{{ item.1 }}"
+                    style="height: 200px; object-fit: cover;"
+                >
+                {% else %}
+                <div class="bg-light d-flex justify-content-center align-items-center"
+                     style="height: 200px;">
+                    <span class="text-muted">Tidak ada gambar</span>
+                </div>
+                {% endif %}
+
+                <div class="card-body d-flex flex-column">
+
+                    <!-- Jenis Barang -->
+                    {% if item.4 == 'Lost' %}
+                    <span class="badge bg-danger align-self-start mb-2">
+                        Lost
+                    </span>
+                    {% else %}
+                    <span class="badge bg-success align-self-start mb-2">
+                        Found
+                    </span>
+                    {% endif %}
+
+                    <!-- Informasi Barang -->
+                    <h5 class="card-title">{{ item.1 }}</h5>
+
+                    <p class="card-text text-muted mb-1">
+                        <i class="bi bi-tag"></i>
+                        {{ item.2 }}
+                    </p>
+
+                    <p class="card-text">
+                        {{ item.3 }}
+                    </p>
+
+                    <p class="card-text text-muted small mt-auto">
+                        <i class="bi bi-geo-alt"></i>
+                        {{ item.6 }}
+                    </p>
+
+                    <a href="{{ url_for('data_barang') }}"
+                       class="btn btn-primary btn-sm mt-2">
+                        View Details
+                        <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        {% else %}
+
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                Belum ada data barang yang tersedia.
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}

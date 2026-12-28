@@ -1,0 +1,149 @@
+{% extends "layout.html" %}
+
+{% block kontenku %}
+
+<h2 class="display-6">Ubah Data Barang</h2>
+<hr />
+
+<div class="row justify-content-center">
+    <div class="col-md-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="/barang">Data Barang</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    Ubah Barang
+                </li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card card-body">
+
+            <form action="/barang/edit/{{ barang.0 }}"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <!-- Nama Barang -->
+                <div class="mb-3">
+                    <label class="form-label">Nama Barang</label>
+                    <input
+                        type="text"
+                        name="nama_barang"
+                        value="{{ barang.1 }}"
+                        class="form-control"
+                        required
+                    />
+                </div>
+
+                <!-- Nama Orang -->
+                <div class="mb-3">
+                    <label class="form-label">Nama Pemilik / Penemu</label>
+                    <input
+                        type="text"
+                        name="nama_orang"
+                        value="{{ barang.5 }}"
+                        class="form-control"
+                        required
+                    />
+                </div>
+
+                <!-- Kategori -->
+                <div class="mb-3">
+                    <label class="form-label">Kategori</label>
+                    <input
+                        type="text"
+                        name="kategori"
+                        value="{{ barang.2 }}"
+                        class="form-control"
+                        required
+                    />
+                </div>
+
+                <!-- Lokasi -->
+                <div class="mb-3">
+                    <label class="form-label">Lokasi Kehilangan / Penemuan</label>
+                    <input
+                        type="text"
+                        name="lokasi"
+                        value="{{ barang.6 }}"
+                        class="form-control"
+                        required
+                    />
+                </div>
+
+                <!-- Deskripsi -->
+                <div class="mb-3">
+                    <label class="form-label">Deskripsi</label>
+                    <textarea
+                        name="deskripsi"
+                        class="form-control"
+                        rows="4"
+                        required
+                    >{{ barang.3 }}</textarea>
+                </div>
+
+                <!-- Jenis Barang -->
+                <div class="mb-3">
+                    <label class="form-label">Jenis Barang</label>
+                    <select name="jenis" class="form-select" required>
+                        <option value="Lost" {% if barang.4 == 'Lost' %}selected{% endif %}>
+                            Lost (Barang Hilang)
+                        </option>
+                        <option value="Found" {% if barang.4 == 'Found' %}selected{% endif %}>
+                            Found (Barang Ditemukan)
+                        </option>
+                    </select>
+                </div>
+
+                <!-- Gambar Lama -->
+                <div class="mb-3">
+                    <label class="form-label">Gambar Saat Ini</label>
+                    <div>
+                        {% if barang.7 %}
+                            <img
+                                src="{{ url_for('static', filename='images/' + barang.7) }}"
+                                alt="Gambar Barang"
+                                style="width: 150px; height: 150px; object-fit: cover;"
+                                class="rounded border"
+                            />
+                        {% else %}
+                            <p class="text-muted">Belum ada gambar.</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Gambar Baru -->
+                <div class="mb-3">
+                    <label class="form-label">Ganti Gambar (Opsional)</label>
+                    <input
+                        type="file"
+                        name="gambar"
+                        class="form-control"
+                        accept="image/*"
+                    />
+                    <small class="text-muted">
+                        Kosongkan jika tidak ingin mengganti gambar.
+                    </small>
+                </div>
+
+                <!-- Tombol -->
+                <div class="mb-3">
+                    <button type="submit" class="btn btn-primary">
+                        Update Barang
+                    </button>
+
+                    <a href="/barang" class="btn btn-secondary">
+                        Kembali
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

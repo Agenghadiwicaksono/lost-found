@@ -1,0 +1,171 @@
+{% extends "layout.html" %}
+{% block kontenku %}
+
+<h2 class="display-6">Input Barang</h2>
+<hr>
+
+<div class="row justify-content-center">
+    <div class="col-md-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="/barang">Manajemen Data Barang</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    Tambah Barang
+                </li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="col-md-8">
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="card card-body">
+            <form action="/barang/insert" method="POST" enctype="multipart/form-data">
+
+                <!-- Nama Barang -->
+                <div class="mb-3">
+                    <label for="nama_barang" class="form-label">
+                        Nama Barang
+                    </label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="nama_barang"
+                        name="nama_barang"
+                        placeholder="Contoh: Dompet, HP, Tas"
+                        required
+                    >
+                </div>
+
+                <!-- Nama Orang -->
+                <div class="mb-3">
+                    <label for="nama_orang" class="form-label">
+                        Nama Pemilik / Penemu
+                    </label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="nama_orang"
+                        name="nama_orang"
+                        placeholder="Masukkan nama pemilik atau penemu"
+                        required
+                    >
+                    <div class="form-text">
+                        Isi nama pemilik jika barang hilang atau nama penemu jika barang ditemukan.
+                    </div>
+                </div>
+
+                <!-- Kategori -->
+                <div class="mb-3">
+                    <label for="kategori" class="form-label">
+                        Kategori Barang
+                    </label>
+                    <select
+                        class="form-select"
+                        id="kategori"
+                        name="kategori"
+                        required
+                    >
+                        <option value="" selected disabled>Pilih Kategori</option>
+                        <option value="Elektronik">Elektronik</option>
+                        <option value="Aksesoris">Aksesoris</option>
+                        <option value="Dokumen">Dokumen</option>
+                        <option value="Pakaian">Pakaian</option>
+                        <option value="Peralatan">Peralatan</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+
+                <!-- Lokasi -->
+                <div class="mb-3">
+                    <label for="lokasi" class="form-label">
+                        Lokasi Kehilangan / Penemuan
+                    </label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="lokasi"
+                        name="lokasi"
+                        placeholder="Contoh: Gedung A, Lantai 2"
+                        required
+                    >
+                </div>
+
+                <!-- Deskripsi -->
+                <div class="mb-3">
+                    <label for="deskripsi" class="form-label">
+                        Deskripsi Barang
+                    </label>
+                    <textarea
+                        class="form-control"
+                        id="deskripsi"
+                        name="deskripsi"
+                        rows="4"
+                        placeholder="Jelaskan ciri-ciri barang secara detail..."
+                        required
+                    ></textarea>
+                </div>
+
+                <!-- Gambar -->
+                <div class="mb-3">
+                    <label for="gambar" class="form-label">
+                        Gambar Barang
+                    </label>
+                    <input
+                        type="file"
+                        class="form-control"
+                        id="gambar"
+                        name="gambar"
+                        accept="image/*"
+                        required
+                    >
+                    <div class="form-text">
+                        Upload gambar barang dengan format JPG, JPEG, atau PNG.
+                    </div>
+                </div>
+
+                <!-- Jenis Laporan -->
+                <div class="mb-3">
+                    <label for="jenis" class="form-label">
+                        Jenis Laporan
+                    </label>
+                    <select
+                        class="form-select"
+                        id="jenis"
+                        name="jenis"
+                        required
+                    >
+                        <option value="" selected disabled>Pilih Jenis Laporan</option>
+                        <option value="Lost">Lost (Barang Hilang)</option>
+                        <option value="Found">Found (Barang Ditemukan)</option>
+                    </select>
+                </div>
+
+                <!-- Tombol -->
+                <div class="d-flex justify-content-between">
+                    <a href="/barang" class="btn btn-secondary">
+                        Kembali
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        Tambah Barang
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
