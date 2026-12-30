@@ -19,7 +19,8 @@
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h3>Barang Terbaru</h3>
 
-        <a href="{{ url_for('data_barang') }}" class="btn btn-outline-primary btn-sm">
+        <a href="{{ url_for('data_barang') }}"
+           class="btn btn-outline-primary btn-sm">
             Lihat Semua
         </a>
     </div>
@@ -49,7 +50,7 @@
                 <div class="card-body d-flex flex-column">
 
                     <!-- Jenis Barang -->
-                    {% if item.4 == 'lost' %}
+                    {% if item.4|lower == 'lost' %}
                     <span class="badge bg-danger align-self-start mb-2">
                         Lost
                     </span>
@@ -76,11 +77,24 @@
                         {{ item.6 }}
                     </p>
 
-                    <a href="{{ url_for('data_barang') }}"
-                       class="btn btn-primary btn-sm mt-2">
+                    <!-- Tombol Detail -->
+                    <button
+                        type="button"
+                        class="btn btn-primary btn-sm mt-2"
+                        data-bs-toggle="modal"
+                        data-bs-target="#detailModal"
+                        data-name="{{ item.1 }}"
+                        data-category="{{ item.2 }}"
+                        data-description="{{ item.3 }}"
+                        data-type="{{ item.4 }}"
+                        data-person="{{ item.5 }}"
+                        data-location="{{ item.6 }}"
+                        data-image="{{ url_for('static', filename='images/' + item.7) if item.7 else '' }}"
+                        data-date="{{ item.8.strftime('%d-%m-%Y %H:%M') if item.8 else '-' }}"
+                    >
                         View Details
                         <i class="bi bi-arrow-right ms-1"></i>
-                    </a>
+                    </button>
 
                 </div>
             </div>
@@ -98,5 +112,173 @@
 
     </div>
 </div>
+
+
+<!-- Modal Detail Barang -->
+<div class="modal fade" id="detailModal" tabindex="-1"
+     aria-labelledby="detailModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+
+            <!-- Header Modal -->
+            <div class="modal-header">
+                <h5 class="modal-title" id="detailModalLabel">
+                    Detail Barang
+                </h5>
+
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+            </div>
+
+            <!-- Body Modal -->
+            <div class="modal-body">
+
+                <div class="row">
+
+                    <!-- Gambar -->
+                    <div class="col-md-5 mb-3">
+                        <img
+                            src=""
+                            id="detailImage"
+                            class="img-fluid rounded w-100"
+                            style="max-height: 300px; object-fit: cover;"
+                            alt="Gambar Barang"
+                        >
+
+                        <div id="noImage"
+                             class="bg-light text-muted text-center p-5 rounded"
+                             style="display: none;">
+                            Tidak ada gambar
+                        </div>
+                    </div>
+
+                    <!-- Informasi -->
+                    <div class="col-md-7">
+
+                        <div class="mb-3">
+                            <span id="detailType" class="badge"></span>
+                        </div>
+
+                        <h4 id="detailName"></h4>
+
+                        <hr>
+
+                        <p>
+                            <strong>
+                                <i class="bi bi-tag"></i>
+                                Kategori:
+                            </strong>
+                            <span id="detailCategory"></span>
+                        </p>
+
+                        <p>
+                            <strong>
+                                <i class="bi bi-person"></i>
+                                <span id="detailPersonLabel"></span>
+                            </strong>
+                            <span id="detailPerson"></span>
+                        </p>
+
+                        <p>
+                            <strong>
+                                <i class="bi bi-geo-alt"></i>
+                                Lokasi:
+                            </strong>
+                            <span id="detailLocation"></span>
+                        </p>
+
+                        <p>
+                            <strong>
+                                <i class="bi bi-calendar"></i>
+                                Tanggal:
+                            </strong>
+                            <span id="detailDate"></span>
+                        </p>
+
+                        <hr>
+
+                        <h6>Deskripsi Barang</h6>
+                        <p id="detailDescription"
+                           class="text-muted"
+                           style="white-space: pre-line;"></p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Footer Modal -->
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    Tutup
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- JavaScript Modal -->
+<script>
+    const detailModal = document.getElementById('detailModal');
+
+    detailModal.addEventListener('show.bs.modal', function (event) {
+
+        const button = event.relatedTarget;
+
+        const name = button.getAttribute('data-name');
+        const category = button.getAttribute('data-category');
+        const description = button.getAttribute('data-description');
+        const type = button.getAttribute('data-type');
+        const person = button.getAttribute('data-person');
+        const location = button.getAttribute('data-location');
+        const image = button.getAttribute('data-image');
+        const date = button.getAttribute('data-date');
+
+        document.getElementById('detailName').textContent = name;
+        document.getElementById('detailCategory').textContent = category;
+        document.getElementById('detailDescription').textContent = description;
+        document.getElementById('detailPerson').textContent = person;
+        document.getElementById('detailLocation').textContent = location;
+        document.getElementById('detailDate').textContent = date;
+        document.getElementById('detailPersonLabel').textContent =
+            type.toLowerCase() === 'lost' ? 'Pemilik:' : 'Penemu:';
+
+        // Jenis Barang
+        const typeBadge = document.getElementById('detailType');
+
+        if (type.toLowerCase() === 'lost') {
+            typeBadge.textContent = 'Lost - Barang Hilang';
+            typeBadge.className = 'badge bg-danger';
+        } else {
+            typeBadge.textContent = 'Found - Barang Ditemukan';
+            typeBadge.className = 'badge bg-success';
+        }
+
+        // Gambar Barang
+        const detailImage = document.getElementById('detailImage');
+        const noImage = document.getElementById('noImage');
+
+        if (image) {
+            detailImage.src = image;
+            detailImage.style.display = 'block';
+            noImage.style.display = 'none';
+        } else {
+            detailImage.style.display = 'none';
+            detailImage.removeAttribute('src');
+            noImage.style.display = 'block';
+        }
+    });
+
+    detailModal.addEventListener('hidden.bs.modal', function () {
+        document.getElementById('detailImage').removeAttribute('src');
+    });
+</script>
 
 {% endblock %}
